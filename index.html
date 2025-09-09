@@ -55,13 +55,13 @@
         <!-- ko if: hasDeliveryMethods --><div class="delivery-method-item select-shipping">
             <button class="action action-select-shipping selected" id="delivery" data-bind="css: {'selected': isDelivery()}, click: selectShipping">
                 <span data-bind="i18n: 'Home delivery'">Envío a domicilio</span>
-                <!-- ko if: deliveryHtmlLabel --><span data-bind="html: deliveryHtmlLabel"><span>GBA Oeste 24 a 48hs hábiles. Resto de GBA y CABA 48 a 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.</span></span><!-- /ko -->
+                <!-- ko if: deliveryHtmlLabel --><span data-bind="html: deliveryHtmlLabel"><span>GBA Oeste Y CABA 48hs hábiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.</span></span><!-- /ko -->
             </button>
         </div><!-- /ko -->
         <div class="delivery-method-item select-store-pickup">
             <button class="action action-select-store-pickup" id="pharmacy" data-bind="css: {'selected': isStorePickupSelected()}, click: selectStorePickup">
                 <span data-bind="i18n: 'Pick in Store'">Retiro en farmacia - Gratis</span>
-                <!-- ko if: storePickupHtmlLabel --><span data-bind="html: storePickupHtmlLabel"><span>24 a 48 horas hábiles<br><br><br></span></span><!-- /ko -->
+                <!-- ko if: storePickupHtmlLabel --><span data-bind="html: storePickupHtmlLabel"><span>48 horas hábiles<br><br><br></span></span><!-- /ko -->
             </button>
         </div>
         <!-- ko if: isAutofarmaAvailable --><!-- /ko -->
@@ -128,21 +128,18 @@
 </div>
 <script>
 setTimeout(() => {
-    // Target only the delivery method selector container
-    const deliverySelector = document.getElementById('delivery-method-selector');
-    if (deliverySelector) {
-        const spans = deliverySelector.querySelectorAll('span');
-        spans.forEach(span => {
-            let text = span.textContent;
-            // Only replace numbers in the "GBA Oeste" part, not in "Resto de GBA y CABA"
-            if (text.includes('GBA Oeste')) {
-                text = text.replace(/GBA Oeste 24 a 48hs/, 'GBA Oeste 48 a 72hs');
-                span.textContent = text;
-            }
-        });
+    // Update delivery text
+    const deliverySpan = document.querySelector('#delivery span[data-bind*="deliveryHtmlLabel"] span');
+    if (deliverySpan) {
+        deliverySpan.textContent = "GBA Oeste Y CABA 48hs hábiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.";
     }
-}, 3000);
+    
+    // Update pickup text
+    const pickupSpan = document.querySelector('#pharmacy span[data-bind*="storePickupHtmlLabel"] span');
+    if (pickupSpan) {
+        pickupSpan.innerHTML = "48 horas hábiles<br><br><br>";
+    }
+}, 2000);
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
-</html>
