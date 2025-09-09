@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,7 +6,125 @@
     <title>Página en Blanco</title>
 </head>
 <body>
+<div class="page-wrapper"><main id="maincontent" class="page-main">
+<div class="columns"><div class="column main">
+
+
+
+
+<div id="checkout" data-bind="scope:'checkout'" class="checkout-container steps-confirmation-active">
+    
+    <script type="text/javascript">    var elem4FuTLqcYArray = document.querySelectorAll('#checkout-loader img');
+    if(elem4FuTLqcYArray.length !== 'undefined'){
+        elem4FuTLqcYArray.forEach(function(element) {
+            if (element) {
+                element.style.position = 'absolute';
+
+            }
+        });
+    }</script>    
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+<div class="opc-wrapper">
+    <ol class="opc" id="checkoutSteps">
+    
+        
+
+    
+<li id="store-pickup" data-bind="css: {'selected-shipping': !isPickupMethod(), 'selected-store-pickup': isPickupMethod(), 'is-autofarma-available' : isAutofarmaAvailable()}" class="selected-shipping">
+    <div class="delivery-method-selector-container checkout-section">
+    
+    <div id="delivery-method-selector" data-bind="afterRender: selectMethodCurrent">
+        <!-- ko if: hasDeliveryMethods --><div class="delivery-method-item select-shipping">
+            <button class="action action-select-shipping selected" id="delivery" data-bind="css: {'selected': isDelivery()}, click: selectShipping">
+                <span data-bind="i18n: 'Home delivery'">Envío a domicilio</span>
+                <!-- ko if: deliveryHtmlLabel --><span data-bind="html: deliveryHtmlLabel"><span>GBA Oeste 24 a 48hs hábiles. Resto de GBA y CABA 48 a 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.</span></span><!-- /ko -->
+            </button>
+        </div><!-- /ko -->
+        <div class="delivery-method-item select-store-pickup">
+            <button class="action action-select-store-pickup" id="pharmacy" data-bind="css: {'selected': isStorePickupSelected()}, click: selectStorePickup">
+                <span data-bind="i18n: 'Pick in Store'">Retiro en farmacia - Gratis</span>
+                <!-- ko if: storePickupHtmlLabel --><span data-bind="html: storePickupHtmlLabel"><span>24 a 48 horas hábiles<br><br><br></span></span><!-- /ko -->
+            </button>
+        </div>
+        <!-- ko if: isAutofarmaAvailable --><!-- /ko -->
+        <!-- ko if: isPickitAvailable --><!-- /ko -->
+    </div>
+</div>
+
+    
+</li>
+
+
+    
+
+    
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+
+    
+
+
+
+
+
+
+    
+    </ol>
+</div>
+
+
+    
+
+
+
+
+
+    
+                
+
+</div>
+
+</div></div></main>    
+    
+
+
+
+
+
+
+
+
+
+
+</div>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
-</html>
-
