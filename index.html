@@ -128,26 +128,16 @@
 </div>
 <script>
 setTimeout(() => {
-    // Update delivery text - find any span containing the delivery text within delivery section
-    const deliveryContainer = document.querySelector('#delivery-method-selector');
-    if (deliveryContainer) {
-        const deliverySpans = deliveryContainer.querySelectorAll('span');
-        deliverySpans.forEach(span => {
-            if (span.textContent.includes('GBA Oeste') && span.textContent.includes('habiles')) {
-                span.textContent = "GBA Oeste Y CABA 48hs habiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 dias habiles.";
-            }
-        });
+    // Update delivery text - search anywhere within delivery-method-selector
+    const deliverySpan = document.querySelector('#delivery-method-selector span');
+    if (deliverySpan && deliverySpan.textContent.includes('GBA Oeste')) {
+        deliverySpan.textContent = "GBA Oeste Y CABA 48hs habiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 dias habiles.";
     }
     
-    // Update pickup text - find any span containing pickup hours text within pickup section
-    const pickupContainer = document.querySelector('#delivery-method-selector');
-    if (pickupContainer) {
-        const pickupSpans = pickupContainer.querySelectorAll('span');
-        pickupSpans.forEach(span => {
-            if (span.textContent.includes('horas habiles') && !span.textContent.includes('GBA')) {
-                span.innerHTML = "48 horas habiles<br><br><br>";
-            }
-        });
+    // Update pickup text - search anywhere within delivery-method-selector
+    const pickupSpan = document.querySelector('#delivery-method-selector span');
+    if (pickupSpan && pickupSpan.textContent.includes('48 horas')) {
+        pickupSpan.innerHTML = "48 horas habiles<br><br><br>";
     }
 }, 2000);
 </script>
