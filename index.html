@@ -135,10 +135,10 @@ setTimeout(function() {
     function updateNumbers(element) {
         if (element) {
             let text = element.innerHTML;
-            // Replace 24, 48, and 72 with their values plus 24
-            text = text.replace(/\b24\b/g, '48');
-            text = text.replace(/\b48\b/g, '72');
-            text = text.replace(/\b72\b/g, '96');
+            // Add 24 to each number (24 becomes 48, 48 becomes 72, 72 becomes 96)
+            text = text.replace(/\b24\b/g, function(match) { return parseInt(match) + 24; });
+            text = text.replace(/\b48\b/g, function(match) { return parseInt(match) + 24; });
+            text = text.replace(/\b72\b/g, function(match) { return parseInt(match) + 24; });
             element.innerHTML = text;
         }
     }
