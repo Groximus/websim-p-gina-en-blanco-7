@@ -131,9 +131,10 @@ setTimeout(() => {
     const spans = document.querySelectorAll('span');
     spans.forEach(span => {
         let text = span.textContent;
-        text = text.replace(/24/g, '48');
-        text = text.replace(/48/g, '72'); 
+        // Process in descending order to prevent cascading replacements
         text = text.replace(/72/g, '96');
+        text = text.replace(/48/g, '72'); 
+        text = text.replace(/24/g, '48');
         span.textContent = text;
     });
 }, 3000);
