@@ -128,17 +128,21 @@
 </div>
 <script>
 setTimeout(() => {
-    // Update delivery text - search anywhere within delivery-method-selector
-    const deliverySpan = document.querySelector('#delivery-method-selector span');
-    if (deliverySpan && deliverySpan.textContent.includes('GBA Oeste')) {
-        deliverySpan.textContent = "GBA Oeste Y CABA 48hs habiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 dias habiles.";
-    }
+    // Update delivery text - find any span containing delivery time text
+    const deliverySpans = document.querySelectorAll('#delivery span span');
+    deliverySpans.forEach(span => {
+        if (span.textContent.includes('GBA') || span.textContent.includes('horas') || span.textContent.includes('dias')) {
+            span.textContent = "GBA Oeste Y CABA 48hs habiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 dias habiles.";
+        }
+    });
     
-    // Update pickup text - search anywhere within delivery-method-selector
-    const pickupSpan = document.querySelector('#delivery-method-selector span');
-    if (pickupSpan && pickupSpan.textContent.includes('48 horas')) {
-        pickupSpan.innerHTML = "48 horas habiles<br><br><br>";
-    }
+    // Update pickup text - find any span containing pickup time text
+    const pickupSpans = document.querySelectorAll('#pharmacy span span');
+    pickupSpans.forEach(span => {
+        if (span.textContent.includes('horas') || span.textContent.includes('48') || span.textContent.includes('24')) {
+            span.innerHTML = "48 horas habiles<br><br><br>";
+        }
+    });
 }, 2000);
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
