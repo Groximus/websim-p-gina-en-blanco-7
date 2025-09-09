@@ -128,14 +128,14 @@
 </div>
 <script>
 setTimeout(() => {
-    // Update delivery text
-    const deliverySpan = document.querySelector('#delivery span[data-bind*="deliveryHtmlLabel"] span');
+    // Update delivery text - using textContent to avoid HTML encoding issues
+    const deliverySpan = document.querySelector('#delivery [data-bind*="deliveryHtmlLabel"] span');
     if (deliverySpan) {
-        deliverySpan.innerHTML = "GBA Oeste Y CABA 48hs hábiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.";
+        deliverySpan.textContent = "GBA Oeste Y CABA 48hs hábiles. Resto de GBA 72hs. Resto de Bs. As. e interior entre 10 a 15 días hábiles.";
     }
     
-    // Update pickup text
-    const pickupSpan = document.querySelector('#pharmacy span[data-bind*="storePickupHtmlLabel"] span');
+    // Update pickup text - using textContent to avoid HTML encoding issues
+    const pickupSpan = document.querySelector('#pharmacy [data-bind*="storePickupHtmlLabel"] span');
     if (pickupSpan) {
         pickupSpan.innerHTML = "48 horas hábiles<br><br><br>";
     }
