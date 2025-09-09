@@ -134,11 +134,11 @@ setTimeout(() => {
         const spans = deliverySelector.querySelectorAll('span');
         spans.forEach(span => {
             let text = span.textContent;
-            // Process in descending order to prevent cascading replacements
-            text = text.replace(/72/g, '96');
-            text = text.replace(/48/g, '72'); 
-            text = text.replace(/24/g, '48');
-            span.textContent = text;
+            // Only replace numbers in the "GBA Oeste" part, not in "Resto de GBA y CABA"
+            if (text.includes('GBA Oeste')) {
+                text = text.replace(/GBA Oeste 24 a 48hs/, 'GBA Oeste 48 a 72hs');
+                span.textContent = text;
+            }
         });
     }
 }, 3000);
